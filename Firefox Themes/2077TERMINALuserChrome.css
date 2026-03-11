@@ -1,0 +1,345 @@
+/* CYBERPUNK TERMINAL UI theme FIREFOX*/
+/*
+* To import this on Firefox:
+* 	about:config > toolkit.legacyUserProfileCustomizations.stylesheets > true
+*
+* Browse to current profile:
+* 	about:support > Folder Named like: 12abcde3.default-release-1 > Open Directory
+* 	Create "chrome" Folder
+* 	Export the userChrome.css file into chrome folder
+*
+*/
+
+/* CYBERPUNK TERMINAL COLORS */
+:root {
+	--terminal-bg: #171419;              /* Window BackgroundNormal */
+	--terminal-bg-dark: #120f19;         /* Window BackgroundAlternate */
+	--terminal-bg-alt: #1c1419;          /* View BackgroundNormal */
+	--terminal-fg: #cde755;              /* Window ForegroundNormal */
+	--terminal-fg-alt: #79e4df;          /* inactiveForeground (cyan) */
+	--terminal-accent: #ffa200;           /* DecorationFocus (orange) */
+	--terminal-red: #da4453;             /* ForegroundNegative */
+	--terminal-green: #aaff7f;            /* ForegroundPositive */
+	--terminal-purple: #844569;           /* ForegroundVisited */
+	--terminal-dim: #bdc3c7;             /* ForegroundInactive */
+}
+
+/* @Main Window Background */
+#main-window::before {
+content: "";
+position: fixed;
+inset: 0;
+background:
+radial-gradient(circle at 20% 80%, var(--terminal-fg-alt) 0%, transparent 50%),
+radial-gradient(circle at 80% 20%, var(--terminal-accent) 0%, transparent 50%),
+radial-gradient(circle at 40% 40%, var(--terminal-red) 0%, transparent 50%),
+linear-gradient(135deg, var(--terminal-bg-dark) 0%, var(--terminal-bg) 50%, #171419 100%);
+opacity: 0.9;
+z-index: -10;
+}
+
+/* TAB BAR */
+#navigator-toolbox {
+background: var(--terminal-bg) !important;
+border-bottom: 1px solid rgba(121, 232, 223, 0.3) !important;
+color: var(--terminal-fg) !important;
+}
+
+/* @TOOLBAR CONTAINERS - FULL UPPER BAR */
+#nav-bar,
+#nav-bar #nav-bar-customization-target,
+#PersonalToolbar,
+#PlacesToolbar,
+#urlbar-container,
+.browser-toolbar,
+#navigator-toolbox::after {
+	background: var(--terminal-bg) !important;
+	color: var(--terminal-fg) !important;
+}
+
+#TabsToolbar {
+background: var(--terminal-bg) !important;
+}
+
+/* @TABS - Full override */
+.tab-background {
+	background-color: rgba(23, 20, 25, 0.7) !important;
+	border-radius: 8px 8px 0 0 !important;
+	margin: 2px 4px !important;
+}
+
+.tabbrowser-tab {
+	margin: 0 !important;
+	border-radius: 8px 8px 0 0 !important;
+}
+
+.tab-background[selected="true"] {
+	background: linear-gradient(135deg, rgba(255, 162, 0, 0.3), rgba(121, 232, 223, 0.2)) !important;
+}
+
+.tabbrowser-tab[selected="true"] .tab-content {
+	color: var(--terminal-accent) !important;
+}
+
+.tabbrowser-tab:not([selected="true"]) .tab-content {
+	color: var(--terminal-fg) !important;
+}
+
+.tabbrowser-tab:hover .tab-background {
+	background: rgba(42, 31, 44, 0.9) !important;
+}
+
+.tabbrowser-tab:hover .tab-content {
+	color: var(--terminal-fg-alt) !important;
+}
+
+/* @URLBAR - TERMINAL STYLE */
+#urlbar,
+#urlbar-input-container,
+#urlbar-background {
+background: rgba(23, 20, 25, 0.9) !important;
+color: var(--terminal-fg-alt) !important;
+border: 1px solid var(--terminal-red) !important;
+border-radius: 6px !important;
+}
+
+#urlbar:hover,
+#urlbar[focused="true"],
+#urlbar-input-container:hover,
+#urlbar-input-container[focused="true"] {
+border-color: var(--terminal-fg-alt) !important;
+}
+
+/* URLBAR inner elements */
+#urlbar .urlbarView-row,
+#urlbar .urlbarView-results,
+.searchbar-textbox,
+#urlbar-input,
+#urlbar-display-box {
+color: var(--terminal-fg) !important;
+background: transparent !important;
+}
+
+#urlbar .urlbarView-row:hover {
+background: rgba(121, 232, 223, 0.1) !important;
+color: var(--terminal-fg-alt) !important;
+}
+
+/* @COMPLETE POPUP SYSTEM - ALL MENUS TERMINAL STYLE */
+#appMenu-popup,
+#PanelUI-popup,
+#PanelUI-contents,
+#BMB_bookmarksPopup,
+#BMB_bookmarksPopup > menuseparator,
+#bookmarksMenuPopup,
+#widget-overflow,
+#widget-overflow-mainView,
+panelmultiview,
+menupopup, 
+popup, 
+panel {
+	background: var(--terminal-bg) !important;
+	border: 1px solid rgba(121, 232, 223, 0.2) !important;
+	color: var(--terminal-fg) !important;
+	border-radius: 8px !important;
+}
+
+#appMenu-popup .menu-text,
+#PanelUI-contents .toolbarbutton-text,
+#BMB_bookmarksPopup menuitem,
+#bookmarksMenuPopup menuitem {
+	color: var(--terminal-fg) !important;
+}
+
+menu,
+menuitem,
+toolbarbutton {
+	color: var(--terminal-fg) !important;
+	background: transparent !important;
+	border-radius: 6px !important;
+	margin: 1px 4px !important;
+}
+
+menu:hover,
+menuitem:hover,
+toolbarbutton:hover {
+	background: rgba(121, 232, 223, 0.1) !important;
+	color: var(--terminal-fg-alt) !important;
+}
+
+/* @TERMINAL CYAN NAV BUTTONS (back, forward, reload, hamburger) */
+#back-button,
+#forward-button,
+#reload-button,
+#stop-button,
+#home-button,
+#appMenu-button,
+#sidebar-button {
+	color: var(--terminal-fg-alt) !important;
+	background: transparent !important;
+	border: none !important;
+	border-radius: 6px !important;
+	margin: 0 !important;
+	transition: all 0.2s ease !important;
+}
+
+#back-button:hover,
+#forward-button:hover,
+#reload-button:hover,
+#stop-button:hover,
+#home-button:hover,
+#appMenu-button:hover,
+#sidebar-button:hover {
+	background: rgba(121, 232, 223, 0.15) !important;
+	color: var(--terminal-fg-alt) !important;
+	box-shadow: 0 0 8px rgba(121, 232, 223, 0.3) !important;
+}
+
+/* @Toolbar Buttons - Regular */
+.toolbarbutton-1 {
+	background: transparent !important;
+	border-radius: 6px !important;
+	border: none !important;
+	transition: all 0.2s ease !important;
+	color: var(--terminal-fg) !important;
+	margin: 0 !important;
+	padding: 4px 6px !important;
+}
+
+.toolbarbutton-1:hover {
+	background: rgba(255, 162, 0, 0.15) !important;
+	color: var(--terminal-accent) !important;
+}
+
+.toolbarbutton-1:hover:active {
+	background: rgba(255, 162, 0, 0.25) !important;
+}
+
+/* @Scrollbars */
+scrollbar thumb {
+	background: linear-gradient(45deg, var(--terminal-red), var(--terminal-accent)) !important;
+	border-radius: 8px !important;
+	border: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+scrollbar thumb:hover {
+	background: linear-gradient(45deg, var(--terminal-fg-alt), var(--terminal-red)) !important;
+}
+
+/* @Sidebar */
+#sidebar {
+background: var(--terminal-bg) !important;
+border-right: 1px solid rgba(121, 232, 223, 0.2) !important;
+}
+
+/* @FIND BAR - TERMINAL STYLE */
+.findbar-container,
+.findbar-textbox,
+.findbar-button {
+	background: var(--terminal-bg-dark) !important;
+	color: var(--terminal-fg-alt) !important;
+	border: 1px solid rgba(121, 232, 223, 0.3) !important;
+	border-radius: 6px !important;
+	margin: 2px !important;
+}
+
+.findbar-textbox:hover,
+.findbar-button:hover {
+	border-color: var(--terminal-fg-alt) !important;
+	background: rgba(121, 232, 223, 0.1) !important;
+}
+
+/* @Bookmarks Toolbar */
+#PlacesToolbarItems .bookmark-item {
+color: var(--terminal-fg) !important;
+background: transparent !important;
+margin: 1px 2px !important;
+padding: 2px 6px !important;
+border-radius: 6px !important;
+border: none !important;
+}
+
+#PlacesToolbarItems .bookmark-item:hover {
+color: var(--terminal-fg-alt) !important;
+background: rgba(121, 232, 223, 0.1) !important;
+}
+
+/* ⚙ Settings Windows */
+#preferences-window, window[pane] {
+background: var(--terminal-bg) !important;
+color: var(--terminal-fg) !important;
+}
+
+/* @Status Panel */
+#statuspanel {
+background: var(--terminal-bg) !important;
+border: 1px solid var(--terminal-fg-alt) !important;
+color: var(--terminal-fg) !important;
+}
+
+/* ================= NEW TAB / HOME PAGE ================= */
+@-moz-document url("about:newtab"), url("about:home") {
+	body {
+		background:
+		radial-gradient(circle at 20% 30%, var(--terminal-fg-alt) 0%, transparent 55%),
+		radial-gradient(circle at 80% 70%, var(--terminal-accent) 0%, transparent 55%),
+		linear-gradient(135deg, var(--terminal-bg-dark) 0%, var(--terminal-bg) 50%, #171419 100%) !important;
+		color: var(--terminal-fg) !important;
+		overflow: hidden !important;
+		position: relative;
+	}
+
+	body::before {
+		content: "";
+		position: fixed;
+		inset: 0;
+		background:
+		radial-gradient(circle at 40% 20%, var(--terminal-red) 0%, transparent 50%),
+		radial-gradient(circle at 70% 80%, var(--terminal-purple) 0%, transparent 50%);
+		opacity: 0.3;
+		z-index: -1;
+	}
+
+	.search-inner-wrapper {
+		background: rgba(13, 15, 24, 0.8) !important;
+		border: 1px solid var(--terminal-red) !important;
+		border-radius: 14px !important;
+		position: relative;
+		overflow: hidden;
+	}
+
+	.search-inner-wrapper:hover {
+		border-color: var(--terminal-fg-alt) !important;
+	}
+
+	input {
+		color: var(--terminal-fg) !important;
+		background: transparent !important;
+		border: none !important;
+	}
+
+	input::placeholder {
+		color: var(--terminal-dim) !important;
+	}
+
+	.top-site-outer {
+		background: rgba(77, 77, 77, 0.75) !important;
+		border: 1px solid rgba(255, 162, 0, 0.3) !important;
+		border-radius: 10px !important;
+	}
+
+	.top-site-outer:hover {
+		background: rgba(72, 94, 61, 0.85) !important;
+		border-color: var(--terminal-fg-alt) !important;
+	}
+
+	.section-title {
+		color: var(--terminal-fg) !important;
+	}
+
+	.search-wrapper, .logo-and-wordmark, .top-sites-list, .section-top-sites {
+		position: relative;
+		z-index: 2;
+	}
+}
+
